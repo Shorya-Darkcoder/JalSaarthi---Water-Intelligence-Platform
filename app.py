@@ -51,7 +51,11 @@ def main():
 
     # Sidebar navigation
     with st.sidebar:
-        st.image("assets/logo.png" if os.path.exists("assets/logo.png") else None, width=200)
+        # Only show logo if it exists
+        if os.path.exists("assets/logo.png"):
+            st.image("assets/logo.png", width=200)
+        else:
+            st.markdown("### 🌊 JalSaarthi")
         
         selected = option_menu(
             menu_title="Navigation",
